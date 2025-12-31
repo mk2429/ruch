@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Ruchuu ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 2.6rem;
+    }
+
+    p {
+      color: #fff;
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      padding: 15px 35px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      background: #ff4d6d;
+      color: #fff;
+      margin-top: 25px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 25px;
+      max-width: 420px;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    .modal-content h2 {
+      color: #ff4d6d;
+    }
+
+    .modal-content p {
+      color: #333;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .gif {
+      width: 130px;
+      margin: 15px auto;
+    }
+
+    .video-btn {
+      background: #6a4cff;
+      margin-top: 20px;
+    }
+
+    /* Hidden YouTube player */
+    iframe {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div>
+    <h1>Hey Ruchuu ❤️</h1>
+    <p>Someone non-Dr. made this just for you…</p>
+    <button class="btn" onclick="openGift()">Open Gift 🎁</button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="giftModal">
+    <div class="modal-content">
+
+      <img
+        class="gif"
+        src="https://media.giphy.com/media/26tPplGWjN0xLybiU/giphy.gif"
+        alt="Party"
+      />
+
+      <h2>🎉 HURRAY!!! 🎉</h2>
+
+      <p>
+        Congratulations <b>Ruchuu</b> 💖 <br><br>
+        You just <b>RESUBSCRIBED</b> to our relationship for the year  
+        <b>2026</b> 🥳  
+        <br><br>
+        ❌ No cancellation  
+        <br>
+        ❌ No refund accepted  
+        <br><br>
+        Thank you for your cooperation 😌❤️
+      </p>
+
+      <button class="btn video-btn" onclick="goToVideo()">
+        Watch Your Surprise 🎥
+      </button>
+
+    </div>
+  </div>
+
+  <!-- YouTube Audio (Tum Ho Toh – Saiyaara) -->
+  <iframe
+    id="musicPlayer"
+    src=""
+    allow="autoplay"
+  ></iframe>
+
+  <script>
+    function openGift() {
+      document.getElementById("giftModal").style.display = "flex";
+
+      // Start music
+      document.getElementById("musicPlayer").src =
+        "https://www.youtube.com/embed/YOUTUBE_VIDEO_ID_HERE?autoplay=1&loop=1&playlist=YOUTUBE_VIDEO_ID_HERE";
+
+      // Big confetti
+      confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.6 }
+      });
+
+      // Lottery-style random pops
+      let end = Date.now() + 2500;
+      (function frame() {
+        confetti({
+          particleCount: 8,
+          spread: 360,
+          ticks: 60,
+          origin: {
+            x: Math.random(),
+            y: Math.random() - 0.2
+          }
+        });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+
+    function goToVideo() {
+      window.open("YOUR_GDRIVE_VIDEO_LINK_HERE", "_blank");
+    }
+  </script>
+
+</body>
+</html>
